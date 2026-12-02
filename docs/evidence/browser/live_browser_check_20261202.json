@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-02",
+  "application": "Local HeatGuard AI backend and browser UI",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "mode": "Live Gemini; no fake client",
+  "checks": [
+    {
+      "feature": "Connection status",
+      "result": "PASS",
+      "evidence": "Browser displayed Connected to Gemini; model is available."
+    },
+    {
+      "feature": "Advisory generation",
+      "result": "PASS",
+      "word_count": 80,
+      "word_limit": 120,
+      "four_section_output": true
+    },
+    {
+      "feature": "Student audience adaptation",
+      "result": "PASS",
+      "word_count": 98,
+      "word_limit": 120,
+      "student_context_included": true,
+      "missing_fields_explicit": true,
+      "neutral_draft_headline": true
+    },
+    {
+      "feature": "Output review",
+      "result": "PASS",
+      "verdict": "ACCEPT",
+      "review_source": "Gemini + Python rules",
+      "over_length_warning": false
+    }
+  ],
+  "limitations": [
+    "One browser session and one synthetic forecast do not establish general model quality.",
+    "No screenshot is represented by this JSON record."
+  ]
+}

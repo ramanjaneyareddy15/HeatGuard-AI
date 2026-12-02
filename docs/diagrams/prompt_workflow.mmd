@@ -1,0 +1,14 @@
+flowchart TD
+ A[User supplies forecast, structured facts, and audience] --> B[Backend validates input]
+ B --> C{Choose module}
+ C --> D1[P1 advisory generation]
+ C --> D2[P2 audience adaptation]
+ C --> D3[P3 output review]
+ D1 --> E[Gemini API with V3 instructions]
+ D2 --> E
+ D3 --> E
+ E --> F[JSON/schema validation]
+ F --> G[Python rules and verdict combination]
+ G --> H[Display result and uncertainty]
+ H --> I[Human verifies authoritative source]
+ I --> J[Follow official local guidance]

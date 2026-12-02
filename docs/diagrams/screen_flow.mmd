@@ -1,0 +1,8 @@
+flowchart TD
+ A[Open HeatGuard AI web app] --> B[Check Gemini connection]
+ B --> C[Enter forecast and structured fields]
+ C --> D{Choose Generate, Adapt, or Review}
+ D --> E[Submit to backend]
+ E --> F[View Gemini result and Python checks]
+ F --> G[Copy, edit, or request review]
+ G --> H[Human verifies against official source]

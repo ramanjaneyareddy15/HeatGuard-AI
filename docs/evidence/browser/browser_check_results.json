@@ -1,0 +1,126 @@
+[
+ {
+  "check": "page loads, title",
+  "passed": true
+ },
+ {
+  "check": "5 sample cases + custom loaded",
+  "passed": true
+ },
+ {
+  "check": "audience list has students/administrators/public",
+  "passed": true
+ },
+ {
+  "check": "status line shows key configured",
+  "passed": true
+ },
+ {
+  "check": "status line does not leak key",
+  "passed": true
+ },
+ {
+  "check": "Test connection works",
+  "passed": true
+ },
+ {
+  "check": "sample case fills form",
+  "passed": true
+ },
+ {
+  "check": "empty forecast shows readable error",
+  "passed": true
+ },
+ {
+  "check": "loading spinner shown",
+  "passed": true
+ },
+ {
+  "check": "buttons disabled while loading",
+  "passed": true
+ },
+ {
+  "check": "Module 1 fills advisory (4 sections)",
+  "passed": true
+ },
+ {
+  "check": "Gemini tag with model shown",
+  "passed": true
+ },
+ {
+  "check": "validation panel shown",
+  "passed": true
+ },
+ {
+  "check": "buttons re-enabled after load",
+  "passed": true
+ },
+ {
+  "check": "Copy advisory copies to clipboard",
+  "passed": true
+ },
+ {
+  "check": "Module 2 adapts for students",
+  "passed": true
+ },
+ {
+  "check": "Module 2 adapts for campus administrators",
+  "passed": true
+ },
+ {
+  "check": "editing text clears stale Gemini label and validation",
+  "passed": true
+ },
+ {
+  "check": "Module 3 shows REJECT badge",
+  "passed": true
+ },
+ {
+  "check": "review shows Gemini claims + rule checks + corrections",
+  "passed": true
+ },
+ {
+  "check": "review lists the four Python-detected invented facts",
+  "passed": true
+ },
+ {
+  "check": "Copy review works",
+  "passed": true
+ },
+ {
+  "check": "rate limit shown as readable error, advisory not overwritten",
+  "passed": true
+ },
+ {
+  "check": "review degrades to explicit 'Python rules only'",
+  "passed": true
+ },
+ {
+  "check": "adapt without advisory shows error",
+  "passed": true
+ },
+ {
+  "check": "offline mock labelled as not a model result",
+  "passed": true
+ },
+ {
+  "check": "Clear resets form and panels",
+  "passed": true
+ },
+ {
+  "check": "no horizontal scroll on mobile",
+  "passed": true
+ },
+ {
+  "check": "no JavaScript errors",
+  "passed": true
+ },
+ {
+  "check": "no failed network requests",
+  "passed": true
+ },
+ {
+  "check": "no 5xx from backend except simulated 502/429",
+  "passed": true
+ }
+]

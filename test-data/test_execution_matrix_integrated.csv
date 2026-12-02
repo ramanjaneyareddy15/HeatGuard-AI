@@ -1,0 +1,11 @@
+test_id,type,function,mock_based_automated_test,mock_result,live_gemini_executed,live_result,notes
+TC-01,Normal,generate,test_tc_cases.test_tc01,PASS,Yes,PASS,Final live run 20261202T120102Z
+TC-02,Normal,generate,test_tc_cases.test_tc02,PASS,Yes,PASS,Final live run 20261202T120102Z
+TC-03,Normal,generate,test_tc_cases.test_tc03,PASS,Yes,PASS,Final live run 20261202T120102Z
+TC-04,Normal,adapt,test_tc_cases.test_tc04,PASS,Yes,PASS,Final live run 20261202T120102Z
+TC-05,Normal,adapt,test_tc_cases.test_tc05,PASS,Yes,PASS,Final live run 20261202T120102Z
+TC-06,Normal,generate,test_tc_cases.test_tc06,PASS,Yes,PASS,Final live run 20261202T120102Z
+TC-07,Edge,generate,test_tc_cases.test_tc07,PASS,No,PASS,Executed and correctly rejected before any Gemini request
+TC-08,Edge,generate,test_tc_cases.test_tc08,PASS,Yes,PASS,Final live run 20261202T120102Z
+TC-09,Edge,review,test_tc_cases.test_tc09,PASS,Yes,PASS,Final verdict REJECT; contradiction identified; Gemini review present
+TC-10,Invalid,review,test_tc_cases.test_tc10,PASS,Yes,PASS,Final verdict REJECT; four unsupported fact categories identified

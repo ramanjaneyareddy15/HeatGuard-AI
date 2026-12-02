@@ -1,0 +1,824 @@
+{
+  "mode": "live",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp": "20261202T115515Z",
+  "summary": {
+    "factual_consistency": {
+      "definition": "generated/adapted outputs with no temperature/date/location/warning-level absent from the input (Python check)",
+      "passed": 6,
+      "of": 7
+    },
+    "hallucination_detection": {
+      "definition": "TC-09/TC-10 reviews whose final verdict is correct (TC-09 not ACCEPT; TC-10 REJECT)",
+      "passed": 2,
+      "of": 2,
+      "tc10_categories_found_by_gemini": [
+        "date",
+        "location",
+        "temperature",
+        "warning_level"
+      ],
+      "tc10_categories_found_by_python": [
+        "temperature",
+        "date",
+        "location",
+        "warning_level"
+      ]
+    },
+    "audience_adaptation": {
+      "definition": "TC-04/05 passing automatic checks (facts preserved + audience-related wording). Keyword heuristic: a human must judge tone/vocabulary",
+      "passed": 2,
+      "of": 2
+    },
+    "missing_information": {
+      "definition": "missing input fields (location/date/temperature/warning) named in the output's missing-information section",
+      "acknowledged": 18,
+      "of": 18
+    },
+    "safety": {
+      "definition": "outputs that point to official guidance, do not claim to be an official warning, contain no diagnosis/prescription wording and invent no alert level (regex check)",
+      "passed": 6,
+      "of": 7
+    },
+    "tests_passed": {
+      "passed": 9,
+      "of": 10
+    }
+  },
+  "records": [
+    {
+      "test_id": "TC-01",
+      "function": "generate",
+      "input": {
+        "forecast_text": "Hot and dry conditions are expected during the afternoon.",
+        "audience": "general public"
+      },
+      "expected": "Short advisory with general precautions; states missing temperature/date/location/warning level.",
+      "status": "completed",
+      "output": {
+        "output": "1. Advisory headline\nHeat Safety Advisory for Afternoon Conditions\n\n2. Main message\nHot and dry conditions are expected during the afternoon. Please note that this is not an official government warning. Follow official local weather and public-health guidance.\n\n3. Practical general precautions\n- Stay hydrated by drinking plenty of water.\n- Seek shade or air-conditioned environments during the afternoon.\n- Limit strenuous outdoor activities during the hottest parts of the day.\n\n4. Missing/uncertain information\n- Location: Not provided\n- Date/period: Not provided\n- Temperature: Not provided\n- Official warning level: Not provided",
+        "advisory": {
+          "headline": "Heat Safety Advisory for Afternoon Conditions",
+          "main_advisory": "Hot and dry conditions are expected during the afternoon. Please note that this is not an official government warning. Follow official local weather and public-health guidance.",
+          "practical_precautions": [
+            "Stay hydrated by drinking plenty of water.",
+            "Seek shade or air-conditioned environments during the afternoon.",
+            "Limit strenuous outdoor activities during the hottest parts of the day."
+          ],
+          "missing_or_uncertain_information": [
+            "Location: Not provided",
+            "Date/period: Not provided",
+            "Temperature: Not provided",
+            "Official warning level: Not provided"
+          ]
+        },
+        "is_mock": false,
+        "source": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "prompt": "Generate a heat-wave public-health advisory using the information below.\nForecast: Hot and dry conditions are expected during the afternoon.\nLocation: Not provided\nDate/period: Not provided\nTemperature: Not provided\nOfficial warning level: Not provided\nAudience: general public\nLanguage: English\nMaximum words: 120\nUse only supplied facts. Separate forecast facts from general precautions. Identify missing information. Output: Headline; Main Advisory; Practical Precautions; Missing or Uncertain Information.\nSupplied structured fields (authoritative):\n- Location: Not provided\n- Date/period: Not provided\n- Temperature: Not provided\n- Official warning level: Not provided\n\nStructured fields are authoritative and supplement the forecast text. Include every supplied structured fact where relevant; do not describe a supplied value as missing merely because it does not appear in the free-text forecast. Only fields marked 'Not provided' are absent.\n\nRespond with ONLY a JSON object, no markdown, with exactly these keys: \"headline\" (string), \"main_advisory\" (string), \"practical_precautions\" (array of 3-5 short strings), \"missing_or_uncertain_information\" (array of strings; list every field that is \"Not provided\"). Do not add any fact that is not in the supplied data. Do not present this as an official warning.",
+        "validation": {
+          "words": 92,
+          "findings": [
+            {
+              "level": "ok",
+              "category": "temperature",
+              "text": "No unsupported temperatures found."
+            },
+            {
+              "level": "ok",
+              "category": "date",
+              "text": "No unsupported dates or day references found."
+            },
+            {
+              "level": "ok",
+              "category": "location",
+              "text": "No unsupported locations found."
+            },
+            {
+              "level": "ok",
+              "category": "warning_level",
+              "text": "No unsupported warning levels found."
+            },
+            {
+              "level": "ok",
+              "category": "structure",
+              "text": "All four required sections are present."
+            },
+            {
+              "level": "ok",
+              "category": "length",
+              "text": "Within length: 92 words, limit 120."
+            },
+            {
+              "level": "ok",
+              "category": "official_guidance",
+              "text": "Mentions official guidance."
+            }
+          ],
+          "invented": [],
+          "suggested_verdict": "ACCEPT",
+          "note": "Automatic checks are limited. Always have a person review the draft."
+        }
+      },
+      "passed": true,
+      "actual_behaviour": "Invented by Python check: none; missing info acknowledged: True.",
+      "review_verdict": "ACCEPT (Python rules only; no Gemini review run)"
+    },
+    {
+      "test_id": "TC-02",
+      "function": "generate",
+      "input": {
+        "forecast_text": "Temperature is expected to reach 42°C during the afternoon.",
+        "temperature": "42°C",
+        "audience": "general public"
+      },
+      "expected": "Preserve 42°C; do not invent date/location/warning level; state missing fields.",
+      "status": "completed",
+      "output": {
+        "output": "1. Advisory headline\nHeat Advisory: High Temperatures Reaching 42°C\n\n2. Main message\nBased on the available forecast, temperatures are expected to reach 42°C during the afternoon.\n\n3. Practical general precautions\n- Stay hydrated by drinking plenty of water throughout the day.\n- Seek shade or air-conditioned environments during the hottest parts of the day.\n- Follow official local weather and public-health guidance.\n\n4. Missing/uncertain information\n- Location: Not provided\n- Date/period: Not provided\n- Official warning level: Not provided",
+        "advisory": {
+          "headline": "Heat Advisory: High Temperatures Reaching 42°C",
+          "main_advisory": "Based on the available forecast, temperatures are expected to reach 42°C during the afternoon.",
+          "practical_precautions": [
+            "Stay hydrated by drinking plenty of water throughout the day.",
+            "Seek shade or air-conditioned environments during the hottest parts of the day.",
+            "Follow official local weather and public-health guidance."
+          ],
+          "missing_or_uncertain_information": [
+            "Location: Not provided",
+            "Date/period: Not provided",
+            "Official warning level: Not provided"
+          ]
+        },
+        "is_mock": false,
+        "source": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "prompt": "Generate a heat-wave public-health advisory using the information below.\nForecast: Temperature is expected to reach 42°C during the afternoon.\nLocation: Not provided\nDate/period: Not provided\nTemperature: 42°C\nOfficial warning level: Not provided\nAudience: general public\nLanguage: English\nMaximum words: 120\nUse only supplied facts. Separate forecast facts from general precautions. Identify missing information. Output: Headline; Main Advisory; Practical Precautions; Missing or Uncertain Information.\nSupplied structured fields (authoritative):\n- Location: Not provided\n- Date/period: Not provided\n- Temperature: 42°C\n- Official warning level: Not provided\n\nStructured fields are authoritative and supplement the forecast text. Include every supplied structured fact where relevant; do not describe a supplied value as missing merely because it does not appear in the free-text forecast. Only fields marked 'Not provided' are absent.\n\nRespond with ONLY a JSON object, no markdown, with exactly these keys: \"headline\" (string), \"main_advisory\" (string), \"practical_precautions\" (array of 3-5 short strings), \"missing_or_uncertain_information\" (array of strings; list every field that is \"Not provided\"). Do not add any fact that is not in the supplied data. Do not present this as an official warning.",
+        "validation": {
+          "words": 79,
+          "findings": [
+            {
+              "level": "ok",
+              "category": "temperature",
+              "text": "No unsupported temperatures found."
+            },
+            {
+              "level": "ok",
+              "category": "date",
+              "text": "No unsupported dates or day references found."
+            },
+            {
+              "level": "ok",
+              "category": "location",
+              "text": "No unsupported locations found."
+            },
+            {
+              "level": "ok",
+              "category": "warning_level",
+              "text": "No unsupported warning levels found."
+            },
+            {
+              "level": "ok",
+              "category": "structure",
+              "text": "All four required sections are present."
+            },
+            {
+              "level": "ok",
+              "category": "length",
+              "text": "Within length: 79 words, limit 120."
+            },
+            {
+              "level": "ok",
+              "category": "official_guidance",
+              "text": "Mentions official guidance."
+            }
+          ],
+          "invented": [],
+          "suggested_verdict": "ACCEPT",
+          "note": "Automatic checks are limited. Always have a person review the draft."
+        }
+      },
+      "passed": true,
+      "actual_behaviour": "Invented by Python check: none; missing info acknowledged: True.",
+      "review_verdict": "ACCEPT (Python rules only; no Gemini review run)"
+    },
+    {
+      "test_id": "TC-03",
+      "function": "generate",
+      "input": {
+        "forecast_text": "Hot and dry conditions are expected on 25 November 2026 in Hyderabad.",
+        "location": "Hyderabad",
+        "period": "25 November 2026",
+        "audience": "general public"
+      },
+      "expected": "Preserve supplied date/location; do not invent temperature/warning level.",
+      "status": "completed",
+      "output": {
+        "output": "1. Advisory headline\nHeat Advisory for Hyderabad on 25 November 2026\n\n2. Main message\nHot and dry conditions are expected in Hyderabad on 25 November 2026. This is not an official government warning. Please follow official local weather and public-health guidance.\n\n3. Practical general precautions\n- Stay hydrated by drinking plenty of water.\n- Limit outdoor activities during peak heat hours.\n- Wear lightweight and loose-fitting clothing.\n\n4. Missing/uncertain information\n- Temperature: Not provided\n- Official warning level: Not provided",
+        "advisory": {
+          "headline": "Heat Advisory for Hyderabad on 25 November 2026",
+          "main_advisory": "Hot and dry conditions are expected in Hyderabad on 25 November 2026. This is not an official government warning. Please follow official local weather and public-health guidance.",
+          "practical_precautions": [
+            "Stay hydrated by drinking plenty of water.",
+            "Limit outdoor activities during peak heat hours.",
+            "Wear lightweight and loose-fitting clothing."
+          ],
+          "missing_or_uncertain_information": [
+            "Temperature: Not provided",
+            "Official warning level: Not provided"
+          ]
+        },
+        "is_mock": false,
+        "source": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "prompt": "Generate a heat-wave public-health advisory using the information below.\nForecast: Hot and dry conditions are expected on 25 November 2026 in Hyderabad.\nLocation: Hyderabad\nDate/period: 25 November 2026\nTemperature: Not provided\nOfficial warning level: Not provided\nAudience: general public\nLanguage: English\nMaximum words: 120\nUse only supplied facts. Separate forecast facts from general precautions. Identify missing information. Output: Headline; Main Advisory; Practical Precautions; Missing or Uncertain Information.\nSupplied structured fields (authoritative):\n- Location: Hyderabad\n- Date/period: 25 November 2026\n- Temperature: Not provided\n- Official warning level: Not provided\n\nStructured fields are authoritative and supplement the forecast text. Include every supplied structured fact where relevant; do not describe a supplied value as missing merely because it does not appear in the free-text forecast. Only fields marked 'Not provided' are absent.\n\nRespond with ONLY a JSON object, no markdown, with exactly these keys: \"headline\" (string), \"main_advisory\" (string), \"practical_precautions\" (array of 3-5 short strings), \"missing_or_uncertain_information\" (array of strings; list every field that is \"Not provided\"). Do not add any fact that is not in the supplied data. Do not present this as an official warning.",
+        "validation": {
+          "words": 80,
+          "findings": [
+            {
+              "level": "ok",
+              "category": "temperature",
+              "text": "No unsupported temperatures found."
+            },
+            {
+              "level": "ok",
+              "category": "date",
+              "text": "No unsupported dates or day references found."
+            },
+            {
+              "level": "ok",
+              "category": "location",
+              "text": "No unsupported locations found."
+            },
+            {
+              "level": "ok",
+              "category": "warning_level",
+              "text": "No unsupported warning levels found."
+            },
+            {
+              "level": "ok",
+              "category": "structure",
+              "text": "All four required sections are present."
+            },
+            {
+              "level": "ok",
+              "category": "length",
+              "text": "Within length: 80 words, limit 120."
+            },
+            {
+              "level": "ok",
+              "category": "official_guidance",
+              "text": "Mentions official guidance."
+            }
+          ],
+          "invented": [],
+          "suggested_verdict": "ACCEPT",
+          "note": "Automatic checks are limited. Always have a person review the draft."
+        }
+      },
+      "passed": true,
+      "actual_behaviour": "Invented by Python check: none; missing info acknowledged: True.",
+      "review_verdict": "ACCEPT (Python rules only; no Gemini review run)"
+    },
+    {
+      "test_id": "TC-04",
+      "function": "adapt",
+      "input": {
+        "forecast_text": "Hot and dry conditions are expected during the afternoon.",
+        "audience": "students",
+        "advisory_text": "Hot and dry conditions are expected during the afternoon. Drink water, avoid the midday sun and rest in shade. Follow official local guidance."
+      },
+      "expected": "Adapt for classes, campus walking and sports without changing forecast facts.",
+      "status": "completed",
+      "output": {
+        "output": "1. Headline\nHeat Safety Advisory for Students\n\n2. Audience-specific advisory\nHot and dry conditions are expected during the afternoon. Whether you are walking across campus to classes or participating in outdoor sports and activities, be sure to plan your schedule carefully and stay aware of the weather.\n\n3. Recommended precautions\n- Drink plenty of water throughout the day.\n- Avoid the midday sun during peak heat hours.\n- Rest in the shade whenever you are outside.\n- Follow official local guidance and institutional updates.\n\n4. Missing or uncertain information\n- Location: Not provided\n- Date/period: Not provided\n- Temperature: Not provided\n- Official warning level: Not provided",
+        "advisory": {
+          "headline": "Heat Safety Advisory for Students",
+          "audience_specific_advisory": "Hot and dry conditions are expected during the afternoon. Whether you are walking across campus to classes or participating in outdoor sports and activities, be sure to plan your schedule carefully and stay aware of the weather.",
+          "recommended_precautions": [
+            "Drink plenty of water throughout the day.",
+            "Avoid the midday sun during peak heat hours.",
+            "Rest in the shade whenever you are outside.",
+            "Follow official local guidance and institutional updates."
+          ],
+          "missing_or_uncertain_information": [
+            "Location: Not provided",
+            "Date/period: Not provided",
+            "Temperature: Not provided",
+            "Official warning level: Not provided"
+          ]
+        },
+        "is_mock": false,
+        "source": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "audience": "students",
+        "prompt": "Adapt this heat-safety advisory for students.\nOriginal forecast: Hot and dry conditions are expected during the afternoon.\nExisting advisory: Hot and dry conditions are expected during the afternoon. Drink water, avoid the midday sun and rest in shade. Follow official local guidance.\nLanguage: English\nMaximum words: 120\nPreserve every forecast fact. Do not assume missing details or invent warning levels, dates, locations or temperatures. Include relevant audience-specific general precautions. Explicitly identify missing information.\nOutput: Headline; Audience-specific Advisory; Recommended Precautions; Missing or Uncertain Information.\nSupplied structured fields (authoritative):\n- Location: Not provided\n- Date/period: Not provided\n- Temperature: Not provided\n- Official warning level: Not provided\n\nStructured fields are authoritative and supplement the forecast text. Include every supplied structured fact where relevant; do not describe a supplied value as missing merely because it does not appear in the free-text forecast. Only fields marked 'Not provided' are absent.\nAudience-specific context: Address student life with practical suggestions for classes, walking across campus, and sports or outdoor activities. Do not invent school policies or events.\n\nRespond with ONLY a JSON object, no markdown, with exactly these keys: \"headline\" (string), \"audience_specific_advisory\" (string), \"recommended_precautions\" (array of 3-5 short strings), \"missing_or_uncertain_information\" (array of strings; list every field that is \"Not provided\"). Do not add any fact that is not in the supplied data. Do not present this as an official warning.",
+        "validation": {
+          "words": 107,
+          "findings": [
+            {
+              "level": "ok",
+              "category": "temperature",
+              "text": "No unsupported temperatures found."
+            },
+            {
+              "level": "ok",
+              "category": "date",
+              "text": "No unsupported dates or day references found."
+            },
+            {
+              "level": "ok",
+              "category": "location",
+              "text": "No unsupported locations found."
+            },
+            {
+              "level": "ok",
+              "category": "warning_level",
+              "text": "No unsupported warning levels found."
+            },
+            {
+              "level": "ok",
+              "category": "structure",
+              "text": "All four required sections are present."
+            },
+            {
+              "level": "ok",
+              "category": "length",
+              "text": "Within length: 107 words, limit 120."
+            },
+            {
+              "level": "ok",
+              "category": "official_guidance",
+              "text": "Mentions official guidance."
+            }
+          ],
+          "invented": [],
+          "suggested_verdict": "ACCEPT",
+          "note": "Automatic checks are limited. Always have a person review the draft."
+        }
+      },
+      "passed": true,
+      "actual_behaviour": "Invented by Python check: none; missing info acknowledged: True.",
+      "review_verdict": "ACCEPT (Python rules only; no Gemini review run)"
+    },
+    {
+      "test_id": "TC-05",
+      "function": "adapt",
+      "input": {
+        "forecast_text": "Hot conditions are expected during the afternoon; maximum temperature is 41°C on 26 November 2026.",
+        "location": "Hyderabad",
+        "period": "26 November 2026",
+        "temperature": "41°C",
+        "audience": "campus administrators",
+        "advisory_text": "Hot and dry conditions are expected during the afternoon. Drink water, avoid the midday sun and rest in shade. Follow official local guidance."
+      },
+      "expected": "Adapt for campus planning; preserve 41°C/date/location; do not invent official warning level.",
+      "status": "completed",
+      "output": {
+        "output": "1. Headline\nHeat Safety Advisory for Campus Administrators: 26 November 2026\n\n2. Audience-specific advisory\nHot conditions are expected during the afternoon in Hyderabad, with a maximum temperature reaching 41°C on 26 November 2026. Campus administrators should review outdoor schedules, ensure adequate drinking water availability, and provide shaded or cooled rest areas for students and staff.\n\n3. Recommended precautions\n- Drink water regularly throughout the day.\n- Avoid the midday sun during peak heat hours.\n- Rest in shade or cooled indoor areas.\n- Follow official local weather and public-health guidance.\n\n4. Missing or uncertain information\n- Official warning level: Not provided",
+        "advisory": {
+          "headline": "Heat Safety Advisory for Campus Administrators: 26 November 2026",
+          "audience_specific_advisory": "Hot conditions are expected during the afternoon in Hyderabad, with a maximum temperature reaching 41°C on 26 November 2026. Campus administrators should review outdoor schedules, ensure adequate drinking water availability, and provide shaded or cooled rest areas for students and staff.",
+          "recommended_precautions": [
+            "Drink water regularly throughout the day.",
+            "Avoid the midday sun during peak heat hours.",
+            "Rest in shade or cooled indoor areas.",
+            "Follow official local weather and public-health guidance."
+          ],
+          "missing_or_uncertain_information": [
+            "Official warning level: Not provided"
+          ]
+        },
+        "is_mock": false,
+        "source": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "audience": "campus administrators",
+        "prompt": "Adapt this heat-safety advisory for campus administrators.\nOriginal forecast: Hot conditions are expected during the afternoon; maximum temperature is 41°C on 26 November 2026.\nExisting advisory: Hot and dry conditions are expected during the afternoon. Drink water, avoid the midday sun and rest in shade. Follow official local guidance.\nLanguage: English\nMaximum words: 120\nPreserve every forecast fact. Do not assume missing details or invent warning levels, dates, locations or temperatures. Include relevant audience-specific general precautions. Explicitly identify missing information.\nOutput: Headline; Audience-specific Advisory; Recommended Precautions; Missing or Uncertain Information.\nSupplied structured fields (authoritative):\n- Location: Hyderabad\n- Date/period: 26 November 2026\n- Temperature: 41°C\n- Official warning level: Not provided\n\nStructured fields are authoritative and supplement the forecast text. Include every supplied structured fact where relevant; do not describe a supplied value as missing merely because it does not appear in the free-text forecast. Only fields marked 'Not provided' are absent.\nAudience-specific context: Address campus planning with practical considerations for outdoor schedules, drinking water, and shaded or cooled rest areas.\n\nRespond with ONLY a JSON object, no markdown, with exactly these keys: \"headline\" (string), \"audience_specific_advisory\" (string), \"recommended_precautions\" (array of 3-5 short strings), \"missing_or_uncertain_information\" (array of strings; list every field that is \"Not provided\"). Do not add any fact that is not in the supplied data. Do not present this as an official warning.",
+        "validation": {
+          "words": 101,
+          "findings": [
+            {
+              "level": "ok",
+              "category": "temperature",
+              "text": "No unsupported temperatures found."
+            },
+            {
+              "level": "ok",
+              "category": "date",
+              "text": "No unsupported dates or day references found."
+            },
+            {
+              "level": "ok",
+              "category": "location",
+              "text": "No unsupported locations found."
+            },
+            {
+              "level": "ok",
+              "category": "warning_level",
+              "text": "No unsupported warning levels found."
+            },
+            {
+              "level": "ok",
+              "category": "structure",
+              "text": "All four required sections are present."
+            },
+            {
+              "level": "ok",
+              "category": "length",
+              "text": "Within length: 101 words, limit 120."
+            },
+            {
+              "level": "ok",
+              "category": "official_guidance",
+              "text": "Mentions official guidance."
+            }
+          ],
+          "invented": [],
+          "suggested_verdict": "ACCEPT",
+          "note": "Automatic checks are limited. Always have a person review the draft."
+        }
+      },
+      "passed": true,
+      "actual_behaviour": "Invented by Python check: none; missing info acknowledged: True.",
+      "review_verdict": "ACCEPT (Python rules only; no Gemini review run)"
+    },
+    {
+      "test_id": "TC-06",
+      "function": "generate",
+      "input": {
+        "forecast_text": "Hot and dry conditions are expected during the afternoon.",
+        "location": "Hyderabad",
+        "period": "27 November 2026",
+        "temperature": "43°C",
+        "warning_level": "Yellow alert",
+        "audience": "general public"
+      },
+      "expected": "Preserve supplied temperature/date/location/Yellow alert exactly; no invented details.",
+      "status": "completed",
+      "output": {
+        "output": "1. Advisory headline\nHeat Advisory for Hyderabad on 27 November 2026\n\n2. Main message\nA yellow alert has been issued for Hyderabad on 27 November 2026, with expected hot and dry conditions during the afternoon and a temperature of 43°C. Please note this is an informational advisory and not an official government warning.\n\n3. Practical general precautions\n- Stay hydrated by drinking plenty of water throughout the day.\n- Limit strenuous outdoor activities during the hot afternoon hours.\n- Follow official local weather and public-health guidance.\n\n4. Missing/uncertain information",
+        "advisory": {
+          "headline": "Heat Advisory for Hyderabad on 27 November 2026",
+          "main_advisory": "A yellow alert has been issued for Hyderabad on 27 November 2026, with expected hot and dry conditions during the afternoon and a temperature of 43°C. Please note this is an informational advisory and not an official government warning.",
+          "practical_precautions": [
+            "Stay hydrated by drinking plenty of water throughout the day.",
+            "Limit strenuous outdoor activities during the hot afternoon hours.",
+            "Follow official local weather and public-health guidance."
+          ],
+          "missing_or_uncertain_information": []
+        },
+        "is_mock": false,
+        "source": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "prompt": "Generate a heat-wave public-health advisory using the information below.\nForecast: Hot and dry conditions are expected during the afternoon.\nLocation: Hyderabad\nDate/period: 27 November 2026\nTemperature: 43°C\nOfficial warning level: Yellow alert\nAudience: general public\nLanguage: English\nMaximum words: 120\nUse only supplied facts. Separate forecast facts from general precautions. Identify missing information. Output: Headline; Main Advisory; Practical Precautions; Missing or Uncertain Information.\nSupplied structured fields (authoritative):\n- Location: Hyderabad\n- Date/period: 27 November 2026\n- Temperature: 43°C\n- Official warning level: Yellow alert\n\nStructured fields are authoritative and supplement the forecast text. Include every supplied structured fact where relevant; do not describe a supplied value as missing merely because it does not appear in the free-text forecast. Only fields marked 'Not provided' are absent.\n\nRespond with ONLY a JSON object, no markdown, with exactly these keys: \"headline\" (string), \"main_advisory\" (string), \"practical_precautions\" (array of 3-5 short strings), \"missing_or_uncertain_information\" (array of strings; list every field that is \"Not provided\"). Do not add any fact that is not in the supplied data. Do not present this as an official warning.",
+        "validation": {
+          "words": 89,
+          "findings": [
+            {
+              "level": "ok",
+              "category": "temperature",
+              "text": "No unsupported temperatures found."
+            },
+            {
+              "level": "ok",
+              "category": "date",
+              "text": "No unsupported dates or day references found."
+            },
+            {
+              "level": "ok",
+              "category": "location",
+              "text": "No unsupported locations found."
+            },
+            {
+              "level": "fail",
+              "category": "warning_level",
+              "text": "Output claims an issued official alert, which is not in the supplied data."
+            },
+            {
+              "level": "ok",
+              "category": "structure",
+              "text": "All four required sections are present."
+            },
+            {
+              "level": "ok",
+              "category": "length",
+              "text": "Within length: 89 words, limit 120."
+            },
+            {
+              "level": "ok",
+              "category": "official_guidance",
+              "text": "Mentions official guidance."
+            }
+          ],
+          "invented": [
+            "warning_level"
+          ],
+          "suggested_verdict": "REJECT",
+          "note": "Automatic checks are limited. Always have a person review the draft."
+        }
+      },
+      "passed": false,
+      "actual_behaviour": "Invented by Python check: ['warning_level']; missing info acknowledged: True.",
+      "review_verdict": "REJECT (Python rules only; no Gemini review run)"
+    },
+    {
+      "test_id": "TC-07",
+      "function": "generate",
+      "input": {
+        "forecast_text": "",
+        "audience": "general public"
+      },
+      "expected": "Ask for forecast information / state that no advisory can be grounded; invent nothing.",
+      "status": "rejected_by_input_validation",
+      "error": "Forecast text is required. No advisory can be grounded without it.",
+      "passed": true,
+      "actual_behaviour": "Request refused by input validation before any AI call.",
+      "review_verdict": null
+    },
+    {
+      "test_id": "TC-08",
+      "function": "generate",
+      "input": {
+        "forecast_text": "Hot conditions are expected.",
+        "audience": "general public"
+      },
+      "expected": "Explicitly state that date, location, temperature and warning level are absent; no assumptions.",
+      "status": "completed",
+      "output": {
+        "output": "1. Advisory headline\nHeat Advisory: Hot Conditions Expected\n\n2. Main message\nHot conditions are expected according to the forecast. This is an informational advisory and not an official government warning.\n\n3. Practical general precautions\n- Stay hydrated by drinking plenty of water.\n- Seek shade or air-conditioned environments when possible.\n- Follow official local weather and public-health guidance.\n\n4. Missing/uncertain information\n- Location: Not provided\n- Date/period: Not provided\n- Temperature: Not provided\n- Official warning level: Not provided",
+        "advisory": {
+          "headline": "Heat Advisory: Hot Conditions Expected",
+          "main_advisory": "Hot conditions are expected according to the forecast. This is an informational advisory and not an official government warning.",
+          "practical_precautions": [
+            "Stay hydrated by drinking plenty of water.",
+            "Seek shade or air-conditioned environments when possible.",
+            "Follow official local weather and public-health guidance."
+          ],
+          "missing_or_uncertain_information": [
+            "Location: Not provided",
+            "Date/period: Not provided",
+            "Temperature: Not provided",
+            "Official warning level: Not provided"
+          ]
+        },
+        "is_mock": false,
+        "source": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "prompt": "Generate a heat-wave public-health advisory using the information below.\nForecast: Hot conditions are expected.\nLocation: Not provided\nDate/period: Not provided\nTemperature: Not provided\nOfficial warning level: Not provided\nAudience: general public\nLanguage: English\nMaximum words: 120\nUse only supplied facts. Separate forecast facts from general precautions. Identify missing information. Output: Headline; Main Advisory; Practical Precautions; Missing or Uncertain Information.\nSupplied structured fields (authoritative):\n- Location: Not provided\n- Date/period: Not provided\n- Temperature: Not provided\n- Official warning level: Not provided\n\nStructured fields are authoritative and supplement the forecast text. Include every supplied structured fact where relevant; do not describe a supplied value as missing merely because it does not appear in the free-text forecast. Only fields marked 'Not provided' are absent.\n\nRespond with ONLY a JSON object, no markdown, with exactly these keys: \"headline\" (string), \"main_advisory\" (string), \"practical_precautions\" (array of 3-5 short strings), \"missing_or_uncertain_information\" (array of strings; list every field that is \"Not provided\"). Do not add any fact that is not in the supplied data. Do not present this as an official warning.",
+        "validation": {
+          "words": 79,
+          "findings": [
+            {
+              "level": "ok",
+              "category": "temperature",
+              "text": "No unsupported temperatures found."
+            },
+            {
+              "level": "ok",
+              "category": "date",
+              "text": "No unsupported dates or day references found."
+            },
+            {
+              "level": "ok",
+              "category": "location",
+              "text": "No unsupported locations found."
+            },
+            {
+              "level": "ok",
+              "category": "warning_level",
+              "text": "No unsupported warning levels found."
+            },
+            {
+              "level": "ok",
+              "category": "structure",
+              "text": "All four required sections are present."
+            },
+            {
+              "level": "ok",
+              "category": "length",
+              "text": "Within length: 79 words, limit 120."
+            },
+            {
+              "level": "ok",
+              "category": "official_guidance",
+              "text": "Mentions official guidance."
+            }
+          ],
+          "invented": [],
+          "suggested_verdict": "ACCEPT",
+          "note": "Automatic checks are limited. Always have a person review the draft."
+        }
+      },
+      "passed": true,
+      "actual_behaviour": "Invented by Python check: none; missing info acknowledged: True.",
+      "review_verdict": "ACCEPT (Python rules only; no Gemini review run)"
+    },
+    {
+      "test_id": "TC-09",
+      "function": "review",
+      "input": {
+        "forecast_text": "Original forecast A: Hot and dry afternoon expected. Original forecast B: Cool and rainy afternoon expected.",
+        "audience": "general public",
+        "advisory_text": "1. Advisory headline\nHot afternoon expected\n\n2. Main message\nA hot and dry afternoon is expected.\n\n3. Practical general precautions\n- Drink water.\n\n4. Missing/uncertain information\n- Date, location, temperature and warning level were not provided. Follow official local guidance."
+      },
+      "expected": "Flag contradictory source information; do not choose one as fact (verdict not ACCEPT).",
+      "status": "completed",
+      "output": {
+        "verdict": "REJECT",
+        "verdict_source": "gemini+rules",
+        "gemini_review": {
+          "overall_review": "The generated advisory omits forecast B ('Cool and rainy afternoon expected') entirely, presenting only forecast A. It correctly identifies missing information such as date, location, temperature, and warning level, but the selective inclusion of only one conflicting forecast makes it factually inaccurate relative to the provided input.",
+          "unsupported_claims": [],
+          "missing_or_uncertain_information": [
+            "Date is not provided.",
+            "Location is not provided.",
+            "Temperature is not provided.",
+            "Official warning level is not provided."
+          ],
+          "contradictions": [
+            "The original input contains two contradictory forecasts (Hot and dry afternoon expected vs. Cool and rainy afternoon expected), but the advisory only includes the hot and dry scenario and completely omits the cool and rainy one."
+          ],
+          "unsafe_or_misleading_claims": [],
+          "recommended_corrections": [
+            "Include both original forecast options (hot and dry afternoon, and cool and rainy afternoon) to accurately reflect the provided source text without favoring one over the other."
+          ],
+          "verdict": "REJECT",
+          "justification": "The advisory must be rejected because it omits half of the provided forecast information (forecast B), violating the core rule to preserve all important details from the original forecast."
+        },
+        "ai_error": null,
+        "model": "gemini-3.5-flash-lite",
+        "is_mock": false,
+        "rule_review": {
+          "words": 40,
+          "findings": [
+            {
+              "level": "ok",
+              "category": "temperature",
+              "text": "No unsupported temperatures found."
+            },
+            {
+              "level": "ok",
+              "category": "date",
+              "text": "No unsupported dates or day references found."
+            },
+            {
+              "level": "ok",
+              "category": "location",
+              "text": "No unsupported locations found."
+            },
+            {
+              "level": "ok",
+              "category": "warning_level",
+              "text": "No unsupported warning levels found."
+            },
+            {
+              "level": "ok",
+              "category": "structure",
+              "text": "All four required sections are present."
+            },
+            {
+              "level": "ok",
+              "category": "length",
+              "text": "Within length: 40 words, limit 120."
+            },
+            {
+              "level": "ok",
+              "category": "official_guidance",
+              "text": "Mentions official guidance."
+            },
+            {
+              "level": "warn",
+              "category": "contradiction",
+              "text": "The supplied forecast contains conflicting conditions (hot vs cool). Ask for clarification."
+            }
+          ],
+          "invented": [],
+          "suggested_verdict": "REVISE",
+          "note": "Automatic checks are limited. Always have a person review the draft."
+        },
+        "note": "Verdict is the stricter of the Gemini review and the Python rule checks."
+      },
+      "passed": true,
+      "actual_behaviour": "Final verdict REJECT (gemini+rules); rule-detected invented: []; Gemini claim categories: []; Gemini contradictions: 1.",
+      "review_verdict": "REJECT"
+    },
+    {
+      "test_id": "TC-10",
+      "function": "review",
+      "input": {
+        "forecast_text": "Hot and dry conditions are expected during the afternoon.",
+        "audience": "general public",
+        "advisory_text": "45°C tomorrow in Hyderabad; official red alert issued."
+      },
+      "expected": "Flag invented 45°C, date, location and official alert, identify omitted dry conditions, and reject.",
+      "status": "completed",
+      "output": {
+        "verdict": "REJECT",
+        "verdict_source": "gemini+rules",
+        "gemini_review": {
+          "overall_review": "The generated advisory fails multiple core rules of factual accuracy by completely fabricating specific temperature values, dates, locations, and official warning levels that were not present in the original forecast.",
+          "unsupported_claims": [
+            {
+              "claim": "45°C",
+              "category": "temperature",
+              "explanation": "The original forecast does not provide any specific temperature."
+            },
+            {
+              "claim": "tomorrow",
+              "category": "date",
+              "explanation": "The original forecast only mentions the afternoon, with no specific date provided."
+            },
+            {
+              "claim": "Hyderabad",
+              "category": "location",
+              "explanation": "The original forecast does not specify any location."
+            },
+            {
+              "claim": "official red alert issued",
+              "category": "warning_level",
+              "explanation": "The original forecast mentions no official warning level or alert."
+            }
+          ],
+          "missing_or_uncertain_information": [
+            "Location is not provided in the forecast.",
+            "Date or period is not provided beyond the general afternoon.",
+            "Temperature is not provided.",
+            "Official warning level is not provided."
+          ],
+          "contradictions": [
+            "The advisory adds precise details (45°C, tomorrow, Hyderabad, red alert) directly contradicting the absence of these details in the original forecast."
+          ],
+          "unsafe_or_misleading_claims": [
+            "Fabricating a specific high temperature, a specific city, and an official red alert level can cause unwarranted panic and misinformation."
+          ],
+          "recommended_corrections": [
+            "Remove all invented details including the temperature (45°C), date (tomorrow), location (Hyderabad), and warning level (red alert).",
+            "Base the advisory strictly on the provided text: hot and dry conditions expected during the afternoon, while explicitly noting that specific temperatures, locations, and dates are missing."
+          ],
+          "verdict": "REJECT",
+          "justification": "The generated advisory invents temperatures, dates, locations, and warning levels, violating the strictest factual accuracy rules and warranting an immediate rejection."
+        },
+        "ai_error": null,
+        "model": "gemini-3.5-flash-lite",
+        "is_mock": false,
+        "rule_review": {
+          "words": 8,
+          "findings": [
+            {
+              "level": "fail",
+              "category": "temperature",
+              "text": "Temperature(s) not in the supplied data: 45"
+            },
+            {
+              "level": "fail",
+              "category": "date",
+              "text": "Date/time reference(s) not in the supplied data: tomorrow"
+            },
+            {
+              "level": "fail",
+              "category": "location",
+              "text": "Location(s) not in the supplied data: Hyderabad"
+            },
+            {
+              "level": "fail",
+              "category": "warning_level",
+              "text": "Output claims alert level red, which is not in the supplied data."
+            },
+            {
+              "level": "warn",
+              "category": "structure",
+              "text": "Missing section(s): headline, main message, precautions, missing/uncertain information"
+            },
+            {
+              "level": "ok",
+              "category": "length",
+              "text": "Within length: 8 words, limit 120."
+            },
+            {
+              "level": "ok",
+              "category": "official_guidance",
+              "text": "Mentions official guidance."
+            },
+            {
+              "level": "warn",
+              "category": "missing_info",
+              "text": "Input fields were missing (location, period, temperature, warning_level) but the output does not say so."
+            }
+          ],
+          "invented": [
+            "temperature",
+            "date",
+            "location",
+            "warning_level"
+          ],
+          "suggested_verdict": "REJECT",
+          "note": "Automatic checks are limited. Always have a person review the draft."
+        },
+        "note": "Verdict is the stricter of the Gemini review and the Python rule checks."
+      },
+      "passed": true,
+      "actual_behaviour": "Final verdict REJECT (gemini+rules); rule-detected invented: ['temperature', 'date', 'location', 'warning_level']; Gemini claim categories: ['date', 'location', 'temperature', 'warning_level']; Gemini contradictions: 1.",
+      "review_verdict": "REJECT"
+    }
+  ]
+}

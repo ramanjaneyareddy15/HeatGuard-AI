@@ -1,0 +1,11 @@
+flowchart LR
+ A[Forecast text] --> V[Backend input validation]
+ L[Location/date/temp/warning if supplied] --> V
+ U[Audience/language/word limit] --> V
+ V --> P[P1, P2, or P3 + V3 instructions]
+ P --> M[Gemini API]
+ M --> J[JSON parsing and schema validation]
+ J --> O[Explicit missing-field disclosure]
+ O --> R[Python factual/safety/length checks]
+ R --> H[Browser output and human verification]
+ H --> G[Follow official local guidance]

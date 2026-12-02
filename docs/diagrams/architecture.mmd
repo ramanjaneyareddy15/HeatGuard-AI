@@ -1,0 +1,12 @@
+flowchart LR
+  U[Browser: static/index.html] -->|JSON over HTTP| B[backend.py]
+  B -->|validate request| V[build_case]
+  B --> S[ai_service.py]
+  S -->|P1 / P2 / P3 + V3 + authoritative fields| G[(Gemini API via google-genai)]
+  G -->|JSON text| S
+  S -->|schema-validated result; explicit missing-field disclosure| B
+  B --> R[heatguard.rule_check - Python rules]
+  R --> B
+  B -->|advisory + validation / combined verdict| U
+  S -->|P3 includes selected audience and source facts| G
+  E[.env locally or Render env vars] -.->|GEMINI_API_KEY, GEMINI_MODEL| S

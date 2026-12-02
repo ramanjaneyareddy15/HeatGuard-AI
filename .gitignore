@@ -1,0 +1,27 @@
+# API secrets
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+local.settings.json
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+
+# Virtual environment
+venv/
+.venv/
+env/
+ENV/
